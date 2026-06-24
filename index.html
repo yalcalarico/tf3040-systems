@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tf3040 - Sistema de Facturación</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">tf3040</h1>
+                <p class="logo-subtitle">Sistema de Facturación</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-link active" data-section="facturacion">
+                            <span class="nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </span>
+                            Facturación
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-section="tablas-estaticas">
+                            <span class="nav-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            </span>
+                            Tablas Estáticas
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>&copy; 2026 tf3040</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Facturación</h2>
+                <div class="top-bar-actions">
+                    <span class="user-info">Usuario</span>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="content-area" id="section-facturacion">
+                <div class="card" id="card-upload">
+                    <div class="card-header">
+                        <h3>Cargar Base de Datos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Arrastrá un archivo Excel aquí o</p>
+                            <label class="btn btn-primary upload-btn">
+                                Seleccionar archivo
+                                <input type="file" id="file-input" accept=".xlsx,.xls,.csv" hidden>
+                            </label>
+                            <p class="upload-hint">Formatos aceptados: .xlsx, .xls, .csv</p>
+                        </div>
+                        <div class="upload-info" id="upload-info" style="display: none;">
+                            <div class="file-details">
+                                <span class="file-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                </span>
+                                <div class="file-meta">
+                                    <span class="file-name" id="file-name"></span>
+                                    <span class="file-rows" id="file-rows"></span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" id="btn-clear-file">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="card-base-datos" style="display: none;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <h3>Base de Datos</h3>
+                            <span class="bd-total" id="bd-total">0 registros</span>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="search-box">
+                                <input type="text" placeholder="Buscar en base de datos..." id="buscar-bd">
+                            </div>
+                            <button class="btn btn-icon btn-toggle" id="btn-toggle-bd" title="Colapsar">−</button>
+                        </div>
+                    </div>
+                    <div class="card-body" id="bd-table-container">
+                        <div class="table-container">
+                            <table class="data-table" id="tabla-base-datos">
+                                <thead>
+                                    <tr>
+                                        <th>Cant</th>
+                                        <th>Compañia</th>
+                                        <th>Siniestro</th>
+                                        <th>Chasis</th>
+                                        <th>Vehiculo</th>
+                                        <th>Patente</th>
+                                        <th>Interno</th>
+                                        <th>Color</th>
+                                        <th>Ubicacion</th>
+                                        <th>Fecha Ingreso</th>
+                                        <th>Fecha Egreso</th>
+                                        <th>Ingresa</th>
+                                        <th>Retira</th>
+                                        <th>Tipo</th>
+                                        <th>Fotos</th>
+                                        <th>Recuperador</th>
+                                        <th>Tiempo Guarda</th>
+                                        <th>Tiempo Estadia</th>
+                                        <th>Empresa</th>
+                                        <th>Interno_2</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bd-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="card-filtrar" style="display: none;">
+                    <div class="card-header">
+                        <h3>Filtrar para Facturar</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="filtros-grid">
+                            <div class="filtro-group">
+                                <label for="filtro-compania">Compañía</label>
+                                <select id="filtro-compania">
+                                    <option value="">Seleccionar...</option>
+                                </select>
+                            </div>
+                            <div class="filtro-group">
+                                <label for="filtro-desde">Fecha desde a Facturar</label>
+                                <input type="date" id="filtro-desde">
+                            </div>
+                            <div class="filtro-group">
+                                <label>Fin de mes</label>
+                                <input type="text" id="filtro-fin-mes" readonly class="readonly-field">
+                            </div>
+                            <div class="filtro-group">
+                                <label>Mes en curso</label>
+                                <input type="text" id="filtro-mes-curso" readonly class="readonly-field">
+                            </div>
+                            <div class="filtro-group">
+                                <label>Mes adelantado</label>
+                                <input type="text" id="filtro-mes-adelantado" readonly class="readonly-field">
+                            </div>
+                            <div class="filtro-group filtro-actions">
+                                <button class="btn btn-primary btn-facturar" id="btn-facturar">FACTURAR</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="card-resultado-filtrado" style="display: none;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <h3>Resultado del Filtrado</h3>
+                            <span class="bd-total" id="resultado-total">0 registros</span>
+                        </div>
+                        <div class="card-header-right">
+                            <button class="btn btn-secondary btn-export" id="btn-export-pdf">Exportar PDF</button>
+                            <button class="btn btn-secondary btn-export" id="btn-export-excel">Exportar Excel</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="data-table" id="tabla-resultado">
+                                <thead>
+                                    <tr>
+                                        <th>Cant</th>
+                                        <th>Compañia</th>
+                                        <th>Siniestro</th>
+                                        <th>Chasis</th>
+                                        <th>Vehiculo</th>
+                                        <th>Patente</th>
+                                        <th>Interno</th>
+                                        <th>Color</th>
+                                        <th>Ubicacion</th>
+                                        <th>Fecha Ingreso</th>
+                                        <th>Fecha Egreso</th>
+                                        <th>Ingresa</th>
+                                        <th>Retira</th>
+                                        <th>Tipo</th>
+                                        <th>Fotos</th>
+                                        <th>Recuperador</th>
+                                        <th>Tiempo Guarda</th>
+                                        <th>Tiempo Estadia</th>
+                                        <th>Empresa</th>
+                                        <th>Interno_2</th>
+                                        <th>Importe</th>
+                                        <th>MV</th>
+                                        <th>MA</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultado-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area" id="section-tablas-estaticas" style="display: none;">
+                <div class="card" id="card-tipos-vehiculo">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <h3>Tipo de Vehículo</h3>
+                            <span class="bd-total" id="tipos-total">0 registros</span>
+                        </div>
+                        <div class="card-header-right">
+                            <button class="btn btn-icon btn-toggle" id="btn-toggle-tipos" title="Colapsar">−</button>
+                        </div>
+                    </div>
+                    <div class="card-body" id="tipos-table-container">
+                        <div class="table-container">
+                            <table class="data-table" id="tabla-tipos-vehiculo">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo de Vehículo</th>
+                                        <th>Tipo Facturación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tipos-vehiculo-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="card-companias">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <h3>Compañías y Tarifas</h3>
+                            <span class="bd-total" id="companias-total">0 registros</span>
+                        </div>
+                        <div class="card-header-right">
+                            <button class="btn btn-primary" id="btn-nueva-compania">Nueva Compañía</button>
+                            <button class="btn btn-icon btn-toggle" id="btn-toggle-companias" title="Colapsar">−</button>
+                        </div>
+                    </div>
+                    <div class="card-body" id="companias-table-container">
+                        <div class="table-container">
+                            <table class="data-table" id="tabla-companias">
+                                <thead>
+                                    <tr>
+                                        <th>Compañía</th>
+                                        <th>Auto</th>
+                                        <th>4x4</th>
+                                        <th>Utilitario</th>
+                                        <th>Moto</th>
+                                        <th>Camión</th>
+                                        <th>Razón Social</th>
+                                        <th>CUIT</th>
+                                        <th>Dirección</th>
+                                        <th>Tipo de Cobro</th>
+                                        <th>TC</th>
+                                        <th>Auto Moreno</th>
+                                        <th>4x4 Moreno</th>
+                                        <th>Utilitario Moreno</th>
+                                        <th>Moto Moreno</th>
+                                        <th>Camión Moreno</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="companias-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-overlay" id="modal-nueva-compania" style="display: none;">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3>Nueva Compañía</h3>
+                            <button class="btn-close" id="btn-cerrar-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="form-nueva-compania">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="nc-compania">Compañía *</label>
+                                        <input type="text" id="nc-compania" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-razon-social">Razón Social *</label>
+                                        <input type="text" id="nc-razon-social" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-cuit">CUIT *</label>
+                                        <input type="text" id="nc-cuit" required placeholder="30-00000000-0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-direccion">Dirección</label>
+                                        <input type="text" id="nc-direccion">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-tipo-cobro">Tipo de Cobro *</label>
+                                        <select id="nc-tipo-cobro" required>
+                                            <option value="Mes vencido">Mes vencido</option>
+                                            <option value="Mes adelantado">Mes adelantado</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-tc">TC *</label>
+                                        <select id="nc-tc" required>
+                                            <option value="MV">MV</option>
+                                            <option value="MA">MA</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-auto">Auto *</label>
+                                        <input type="text" id="nc-auto" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-cuatroXcuatro">4x4 *</label>
+                                        <input type="text" id="nc-cuatroXcuatro" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-utilitario">Utilitario *</label>
+                                        <input type="text" id="nc-utilitario" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-moto">Moto *</label>
+                                        <input type="text" id="nc-moto" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-camion">Camión *</label>
+                                        <input type="text" id="nc-camion" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-autoMoreno">Auto Moreno *</label>
+                                        <input type="text" id="nc-autoMoreno" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-cuatroXcuatroMoreno">4x4 Moreno *</label>
+                                        <input type="text" id="nc-cuatroXcuatroMoreno" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-utilitarioMoreno">Utilitario Moreno *</label>
+                                        <input type="text" id="nc-utilitarioMoreno" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-motoMoreno">Moto Moreno *</label>
+                                        <input type="text" id="nc-motoMoreno" required placeholder="$0.000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="nc-camionMoreno">Camión Moreno *</label>
+                                        <input type="text" id="nc-camionMoreno" required placeholder="$0.000">
+                                    </div>
+                                </div>
+                                <div class="modal-actions">
+                                    <button type="button" class="btn btn-secondary" id="btn-cancelar-modal">Cancelar</button>
+                                    <button type="submit" class="btn btn-primary">Guardar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
