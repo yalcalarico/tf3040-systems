@@ -1,4 +1,4 @@
-const TIPO_VEHICULO_STORAGE_KEY = 'tf3040_tipos_vehiculo';
+const TIPO_VEHICULO_STORAGE_KEY = 'tf3040_tipos_vehiculo_v2';
 const COMPANIAS_TARIFAS_STORAGE_KEY = 'tf3040_companias_tarifas';
 
 const tipoVehiculoMapDefault = {
@@ -6,48 +6,63 @@ const tipoVehiculoMapDefault = {
     'AUTO': 'Auto',
     'CAMION': 'Camión',
     'CAMIÓN': 'Camión',
-    'CHASIS C/CABINA': 'Camión',
+    'CAMIONETA': '4x4',
+    'CHASIS C/CABINA': '4x4',
+    'CHASIS S/CABINA': 'Auto',
     'FAMILIAR': 'Auto',
-    'FURGON': '4x4',
+    'FURGON': 'Utilitario',
+    'FURGÓN': 'Utilitario',
     'FURGONETA': '4x4',
     'MOTO': 'Moto',
     'MOTOCICLETA': 'Moto',
     'MOTONETA / SCOOTER': 'Moto',
     'MOTONETA/SCOOTER': 'Moto',
+    'PICK UP': '4x4',
     'PICK-UP': '4x4',
     'PICK-UP CABINA DOBLE': '4x4',
     'PICK-UP CABINA SIMPLE': '4x4',
     'PICK-UP CABINA YMEDIA': '4x4',
+    'RURAL 4/5 PUERTAS': '4x4',
     'RURAL 5 PUERTAS': 'Auto',
     'SCOOTER': 'Moto',
     'SEDAN 4 PUERTAS': 'Auto',
     'SEDAN 5 PUERTAS': 'Auto',
     'SEDAN 3 PUERTAS': 'Auto',
     'TODO TERRENO': '4x4',
+    'TRACTOR DE CARRETERA': '4x4',
     'COUPE': 'Auto'
 };
 
+const datosCompaniaPendientes = {
+    razonSocial: '', cuit: '', direccion: '', tipoCobro: '', tc: '',
+    autoMoreno: '', cuatroXcuatroMoreno: '', utilitarioMoreno: '', motoMoreno: '', camionMoreno: ''
+};
+
 const companiasTarifasDefault = [
-    { compania: 'ALLIANZ', auto: '$39.600', cuatroXcuatro: '$51.700', utilitario: '$51.700', moto: '$19.800', camion: '$72.000', razonSocial: 'Allianz Arg. Cia. De Seguros', cuit: '30-50003721-7', direccion: 'Av.Corrientes 299 Caba', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$39.600', cuatroXcuatroMoreno: '$51.700', utilitarioMoreno: '$51.700', motoMoreno: '$19.800', camionMoreno: '$72.000' },
-    { compania: 'CHUBB', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Ace Seguro SA', cuit: '30-50001626-0', direccion: 'Av.L.N.Alem 855 Piso 19- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'Berkley', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Berkley International Seguros SA', cuit: '30-50003578-8', direccion: 'Facturación:Mitre 699/ Rosario-Santa Fé// Oficina Bs.As: Carlos Pellegrini 1023 cp: 1009 CABA // hasta las 14 horas.', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'LA SEGUNDA', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'La Segunda Coop. LTDA de Seg. Grales.', cuit: '30-50001770-4', direccion: 'Facturación: Juan. M Rosas 957 - Rosario-Santa Fé, // Oficina Bs.As: Independencia 3977', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'Libra', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'LIBRA', cuit: '30-71233282-0', direccion: 'Oalzabal 1515 piso 11 depto 11', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'SANCOR', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Sancor', cuit: '30-50004946-0', direccion: 'Ruta Nac 34 KM 257 0, Sunchales, Santa Fe', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$65.604', cuatroXcuatroMoreno: '$85.289', utilitarioMoreno: '$85.289', motoMoreno: '$32.803', camionMoreno: '$130.100' },
-    { compania: 'INTEGRITY', auto: '$65.604', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', razonSocial: 'Integrity', cuit: '30-70496198-3', direccion: 'PASEO COLON AV. 357 Piso:- Dpto:- S:- T:- M:- Caba', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'MAPFRE FLOTA', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'MAPFRE Unidad de Servicios, S.A', cuit: '30-50000753-9', direccion: 'Alfrerez Bouchard 4191 1605 Munro', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'NACIÓN', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$121.000', razonSocial: 'Nación Seguros SA', cuit: '30-67856116-5', direccion: 'San Martín 913, 5°piso, CABA', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$57.047', cuatroXcuatroMoreno: '$74.164', utilitarioMoreno: '$74.164', motoMoreno: '$28.524', camionMoreno: '$114.094' },
-    { compania: 'SMG', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'SMG Cia. Arg. de Seguros SA', cuit: '30-50003196-0', direccion: 'Av.Corrientes 1865, PB- CABA', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'ORBIS', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Orbis Compañía de seguros SA.', cuit: '30-50005666-1', direccion: 'Yerbal 1200 (B1607AHH) Villa Adelina, Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'GALICIA SEGUROS (Ex-SURA)', auto: '$57.000', cuatroXcuatro: '$92.000', utilitario: '$92.000', moto: '$32.000', camion: '$108.000', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$57.000', cuatroXcuatroMoreno: '$92.000', utilitarioMoreno: '$92.000', motoMoreno: '$32.000', camionMoreno: '$108.000' },
-    { compania: 'BAJA - SURA', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'IUNIGO', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'IUNIGO', cuit: '30-71180297-1', direccion: 'Av. Leandro N. Alem 621 - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'GALENO (Directo)', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Galeno', cuit: '30-71439519-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'SEGURCOOP', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Segurcoop', cuit: '30-500057277-7', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'Triunfo', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'TRIUNFO COOPERATIVA DE SEGUROS LIMITADA', cuit: '30-50006577-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'PRUDENCIA', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'Prudencia', cuit: '30-50004359-4', direccion: '25 DE MAYO 489 Piso:6 1002-CIUDAD AUTONOMA BUENOS AIRES', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'PROVIDENCIA', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', razonSocial: 'PROVIDENCIA', cuit: '30-67729047-8', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'NG SOLUCIONES', auto: '$65.604', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', razonSocial: 'NG SOLUCIONES', cuit: '', direccion: 'Ciudad Autonoma Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$65.604', cuatroXcuatroMoreno: '$85.289', utilitarioMoreno: '$85.289', motoMoreno: '$32.803', camionMoreno: '$130.100' }
+    { compania: 'ALLIANZ', auto: '$72.000', cuatroXcuatro: '$94.216', utilitario: '$94.216', moto: '$36.083', camion: '$130.824', razonSocial: 'Allianz Arg. Cia. De Seguros', cuit: '30-50003721-7', direccion: 'Av.Corrientes 299 Caba', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$39.600', cuatroXcuatroMoreno: '$51.700', utilitarioMoreno: '$51.700', motoMoreno: '$19.800', camionMoreno: '$72.000' },
+    { compania: 'CHUBB', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Ace Seguro SA', cuit: '30-50001626-0', direccion: 'Av.L.N.Alem 855 Piso 19- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'Berkley', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Berkley International Seguros SA', cuit: '30-50003578-8', direccion: 'Facturación:Mitre 699/ Rosario-Santa Fé// Oficina Bs.As: Carlos Pellegrini 1023 cp: 1009 CABA // hasta las 14 horas.', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'LA SEGUNDA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'La Segunda Coop. LTDA de Seg. Grales.', cuit: '30-50001770-4', direccion: 'Facturación: Juan. M Rosas 957 - Rosario-Santa Fé, // Oficina Bs.As: Independencia 3977', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'LIBRA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'LIBRA', cuit: '30-71233282-0', direccion: 'Oalzabal 1515 piso 11 depto 11', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'SANCOR', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Sancor', cuit: '30-50004946-0', direccion: 'Ruta Nac 34 KM 257 0, Sunchales, Santa Fe', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$65.604', cuatroXcuatroMoreno: '$85.289', utilitarioMoreno: '$85.289', motoMoreno: '$32.803', camionMoreno: '$130.100' },
+    { compania: 'INTEGRITY', auto: '$69.900', cuatroXcuatro: '$90.800', utilitario: '$90.800', moto: '$34.900', camion: '$138.600', razonSocial: 'Integrity', cuit: '30-70496198-3', direccion: 'PASEO COLON AV. 357 Piso:- Dpto:- S:- T:- M:- Caba', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'MAPFRE FLOTA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'MAPFRE Unidad de Servicios, S.A', cuit: '30-50000753-9', direccion: 'Alfrerez Bouchard 4191 1605 Munro', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'NACIÓN', auto: '$79.977', cuatroXcuatro: '$103.000', utilitario: '$103.000', moto: '$37.000', camion: '$136.500', razonSocial: 'Nación Seguros SA', cuit: '30-67856116-5', direccion: 'San Martín 913, 5°piso, CABA', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$57.047', cuatroXcuatroMoreno: '$74.164', utilitarioMoreno: '$74.164', motoMoreno: '$28.524', camionMoreno: '$114.094' },
+    { compania: 'SMG', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'SMG Cia. Arg. de Seguros SA', cuit: '30-50003196-0', direccion: 'Av.Corrientes 1865, PB- CABA', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'ORBIS', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Orbis Compañía de seguros SA.', cuit: '30-50005666-1', direccion: 'Yerbal 1200 (B1607AHH) Villa Adelina, Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'GALICIA SEGUROS (Ex-SURA)', auto: '$60.287', cuatroXcuatro: '$97.305', utilitario: '$97.305', moto: '$33.845', camion: '$114.228', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$57.000', cuatroXcuatroMoreno: '$92.000', utilitarioMoreno: '$92.000', motoMoreno: '$32.000', camionMoreno: '$108.000' },
+    { compania: 'BAJA - SURA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'IUNIGO', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'IUNIGO', cuit: '30-71180297-1', direccion: 'Av. Leandro N. Alem 621 - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'GALENO (Directo)', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Galeno', cuit: '30-71439519-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'SEGURCOOP', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Segurcoop', cuit: '30-500057277-7', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'Triunfo', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'TRIUNFO COOPERATIVA DE SEGUROS LIMITADA', cuit: '30-50006577-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'PRUDENCIA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Prudencia', cuit: '30-50004359-4', direccion: '25 DE MAYO 489 Piso:6 1002-CIUDAD AUTONOMA BUENOS AIRES', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'PROVIDENCIA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'PROVIDENCIA', cuit: '30-67729047-8', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'AUDATEX', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', ...datosCompaniaPendientes },
+    { compania: 'LA HOLANDO', auto: '$75.147', cuatroXcuatro: '$104.246', utilitario: '$104.246', moto: '$40.103', camion: '$158.692', ...datosCompaniaPendientes },
+    { compania: 'NG SOLUCIONES', auto: '$65.604', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', razonSocial: 'NG SOLUCIONES', cuit: '', direccion: 'Ciudad Autonoma Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$65.604', cuatroXcuatroMoreno: '$85.289', utilitarioMoreno: '$85.289', motoMoreno: '$32.803', camionMoreno: '$130.100' },
+    { compania: 'PARTICULAR', auto: '$85.100', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', ...datosCompaniaPendientes },
+    { compania: 'EVOLUCIÓN SEGUROS', auto: '$75.616', cuatroXcuatro: '$98.582', utilitario: '$98.582', moto: '$37.916', camion: '$150.040', ...datosCompaniaPendientes }
 ];
 
 function loadFromStorage(key, defaultValue) {
@@ -70,17 +85,94 @@ function saveToStorage(key, data) {
     }
 }
 
-let tipoVehiculoMap = loadFromStorage(TIPO_VEHICULO_STORAGE_KEY, tipoVehiculoMapDefault);
+const tipoVehiculoMap = loadFromStorage(TIPO_VEHICULO_STORAGE_KEY, null) ?? {
+    ...loadFromStorage('tf3040_tipos_vehiculo', {}),
+    ...tipoVehiculoMapDefault
+};
 let tiposVehiculo = Object.entries(tipoVehiculoMap).map(([tipo, facturacion]) => ({
     tipoVehiculo: tipo,
     tipoFacturacion: facturacion
 }));
 
-let companiasTarifas = loadFromStorage(COMPANIAS_TARIFAS_STORAGE_KEY, companiasTarifasDefault);
+const aliasCompanias = {
+    'NACI?N': 'NACIÓN',
+    'EVOLUCI?N SEGUROS': 'EVOLUCIÓN SEGUROS'
+};
 
-let baseDatos = [];
+const clientesExcel = new Map([
+    ['TRANSITO', 'PARTICULAR'],
+    ['SMG SMG COMPAÃ±Ã', 'SMG'],
+    ['ALEXIS FINOCCHI', 'PARTICULAR'],
+    ['LICITACIONES', 'PARTICULAR'],
+    ['ALLIANZ', 'ALLIANZ'],
+    ['COMPRAS - 08', 'PARTICULAR'],
+    ['TF 3040', 'PARTICULAR'],
+    ['LA HOLANDO LA HOLANDO SUDAMERICANA COMPAÃ±Ã', 'LA HOLANDO'],
+    ['PARTICULAR', 'PARTICULAR'],
+    ['MOTORES 3 DE FEBRERO', 'PARTICULAR'],
+    ['CHUBB CHUBB SEGUROS ARGENTINA S.A.', 'CHUBB'],
+    ['INTEGRITY SEGUROS ARGENTINA', 'INTEGRITY'],
+    ['AUDATEX AUDATEX ARGENTINA S.A.', 'AUDATEX'],
+    ['LIBRA LIBRA COMPAÃ±Ã', 'LIBRA'],
+    ['ORBIS ORBIS COMPAÃ±Ã', 'ORBIS'],
+    ['ARCHIVO NS', 'NACIÓN'],
+    ['GALENO GALENO SEGUROS S.A.', 'GALENO (Directo)'],
+    ['PRUDENCIA PRUDENCIA COMPAÃ±Ã', 'PRUDENCIA'],
+    ['SEGURCOOP', 'SEGURCOOP'],
+    ['GALICIA', 'GALICIA SEGUROS (Ex-SURA)'],
+    ['COMPRAS - 04', 'PARTICULAR']
+]);
+
+function claveCompania(nombre) {
+    const clave = String(nombre).trim().toUpperCase();
+    return aliasCompanias[clave] ?? clave;
+}
+
+const camposTarifaGeneral = ['auto', 'cuatroXcuatro', 'utilitario', 'moto', 'camion'];
+const companiasConDatosPendientes = new Set(companiasTarifasDefault
+    .filter(compania => !compania.tipoCobro)
+    .map(compania => claveCompania(compania.compania)));
+const companiasGuardadas = new Map(loadFromStorage(COMPANIAS_TARIFAS_STORAGE_KEY, [])
+    .map(compania => [claveCompania(compania.compania), compania]));
+const companiasTarifas = companiasTarifasDefault.map(compania => {
+    const clave = claveCompania(compania.compania);
+    const guardada = companiasGuardadas.get(clave);
+    companiasGuardadas.delete(clave);
+    if (!guardada) return { ...compania };
+
+    const actualizada = { ...compania, ...guardada, compania: compania.compania };
+    for (const campo of camposTarifaGeneral) {
+        actualizada[campo] = compania[campo];
+    }
+    return actualizada;
+}).concat([...companiasGuardadas.values()]);
+
+function buscarTarifa(compania) {
+    const clave = claveCompania(compania);
+    return companiasTarifas.find(tarifa => claveCompania(tarifa.compania) === clave);
+}
+
+function resolverClienteExcel(valor) {
+    const nombre = String(valor || '').trim();
+    const clave = nombre.replace(/\s+/g, ' ').toUpperCase();
+    return clientesExcel.get(clave) ?? buscarTarifa(clave)?.compania ?? aliasCompanias[clave] ?? nombre;
+}
+
+const campoTarifaPorTipo = new Map([
+    ['AUTO', 'auto'],
+    ['4X4', 'cuatroXcuatro'],
+    ['UTILITARIO', 'utilitario'],
+    ['MOTO', 'moto'],
+    ['CAMIÓN', 'camion']
+]);
+
+function tarifasPorVehiculo(tarifa, tipo) {
+    const campo = campoTarifaPorTipo.get(String(tipo).trim().toUpperCase()) ?? 'auto';
+    return { general: tarifa?.[campo] ?? '', moreno: tarifa?.[campo + 'Moreno'] ?? '' };
+}
+
 let baseDatosProcesada = [];
-let columnasExcel = [];
+let formatoExcelNuevo = false;
 
 const navLinks = document.querySelectorAll('.nav-link');
 const sectionFacturacion = document.getElementById('section-facturacion');
@@ -170,9 +262,9 @@ fileInput.addEventListener('change', (e) => {
 });
 
 btnClearFile.addEventListener('click', () => {
-    baseDatos = [];
     baseDatosProcesada = [];
-    columnasExcel = [];
+    datosFiltrados = [];
+    formatoExcelNuevo = false;
     fileInput.value = '';
     uploadInfo.style.display = 'none';
     uploadZone.style.display = 'flex';
@@ -243,7 +335,7 @@ btnFacturar.addEventListener('click', () => {
                 && (
                         !fechaEgreso || 
                         (fechaEgreso.getMonth() === hasta.getMonth() && fechaEgreso.getFullYear() === hasta.getFullYear()) ||
-                        row.fotos.toString().toLowerCase().includes('en guarda')
+                        String(row.estado || row.fotos || '').toLowerCase().includes('en guarda')
                     );
         });
     }
@@ -260,27 +352,45 @@ function procesarArchivo(file) {
     const reader = new FileReader();
     reader.onload = (e) => {
         const data = new Uint8Array(e.target.result);
-        const workbook = XLSX.read(data, { type: 'array' });
+        const workbook = XLSX.read(data, { type: 'array', raw: true });
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
         const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
 
-        if (jsonData.length > 0) {
-            columnasExcel = jsonData[0];
-            baseDatos = jsonData.slice(1).filter(row => row.some(cell => cell !== undefined && cell !== ''));
+        if (jsonData.length === 0) return;
 
-            fileName.textContent = file.name;
-            fileRows.textContent = baseDatos.length + ' registros encontrados';
-            uploadZone.style.display = 'none';
-            uploadInfo.style.display = 'flex';
-
-            procesarBaseDatos();
-            cardBaseDatos.style.display = 'block';
-            cardFiltrar.style.display = 'block';
-            bdTableContainer.style.display = 'block';
-            btnToggleBd.textContent = '−';
-            renderBaseDatos(baseDatosProcesada);
-            cargarCompanias();
+        const columnas = new Map();
+        jsonData[0].forEach((encabezado, indice) => {
+            const clave = normalizarEncabezadoExcel(encabezado);
+            if (clave && !columnas.has(clave)) columnas.set(clave, indice);
+        });
+        const nuevoFormato = ['dominio', 'categoria', 'cliente', 'ingreso', 'salida']
+            .filter(encabezado => columnas.has(encabezado)).length >= 3;
+        if (nuevoFormato) {
+            const requeridas = ['Dominio', 'Vehículo', 'Categoría', 'Cliente', 'Ingreso', 'Salida'];
+            const faltantes = requeridas.filter(nombre => !columnas.has(normalizarEncabezadoExcel(nombre)));
+            if (faltantes.length > 0) {
+                alert('Faltan columnas en el Excel nuevo: ' + faltantes.join(', '));
+                fileInput.value = '';
+                return;
+            }
         }
+
+        const filas = jsonData.slice(1).filter(row => row.some(cell => cell != null && cell !== ''));
+        baseDatosProcesada = procesarBaseDatos(filas, columnas, nuevoFormato);
+        formatoExcelNuevo = nuevoFormato;
+        datosFiltrados = [];
+
+        fileName.textContent = file.name;
+        fileRows.textContent = baseDatosProcesada.length + ' registros encontrados';
+        uploadZone.style.display = 'none';
+        uploadInfo.style.display = 'flex';
+        cardBaseDatos.style.display = 'block';
+        cardFiltrar.style.display = 'block';
+        cardResultado.style.display = 'none';
+        bdTableContainer.style.display = 'block';
+        btnToggleBd.textContent = '−';
+        renderBaseDatos(baseDatosProcesada);
+        cargarCompanias();
     };
     reader.readAsArrayBuffer(file);
 }
@@ -297,98 +407,134 @@ function cargarCompanias() {
     });
 }
 
-function procesarBaseDatos() {
-    baseDatosProcesada = baseDatos.map((row, index) => {
-        const compania = row[2] || '';
-        const siniestro = row[5] || '0';
-        const chasis = row[11] || '';
-        const marca = row[6] || '';
-        const modelo = row[7] || '';
-        const vehiculo = (marca + ' ' + modelo).trim();
-        const patente = row[0] || '';
-        const interno = row[1] || '';
-        const color = row[12] || '';
-        const ubicacion = row[13] || '';
-        const fechaIngreso = row[113] || '';
-        const fechaEgresoRaw = row[129] || '';
-        const fechaEgreso = fechaEgresoRaw === 0 || fechaEgresoRaw === '0' ? '' : fechaEgresoRaw;
-        const retira = row[128] || '';
-        const tipoRaw = row[9] || '';
-        const tipo = tipoVehiculoMap[String(tipoRaw).toUpperCase().trim()] || tipoRaw;
-        const fotos = row[3] || '';
-        const empresa = String(modelo).substring(0, 2);
-        const interno2 = String(modelo).substring(Math.max(0, String(modelo).length - 3));
+const encabezadosMalCodificados = new Map([
+    ['nâ°', 'n°'],
+    ['cã³digo', 'codigo'],
+    ['vehã', 'vehiculo'],
+    ['vehã\u00adculo', 'vehiculo'],
+    ['aã±o', 'ano'],
+    ['dã³nde estã¡', 'donde esta'],
+    ['dã', 'dias'],
+    ['dã\u00adas', 'dias'],
+    ['tarifa por dã', 'tarifa por dia'],
+    ['tarifa por dã\u00ada', 'tarifa por dia']
+]);
 
-        let tiempoGuarda = '';
-        let tiempoEstadia = '';
+function normalizarEncabezadoExcel(valor) {
+    const nombre = String(valor ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    return encabezadosMalCodificados.get(nombre) ?? nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
 
-        if (chasis === 0 || chasis === '0' || chasis === '') {
-            if (fechaIngreso && fechaIngreso !== 0) {
-                const hoy = new Date();
-                const ingreso = parseExcelDate(fechaIngreso);
-                if (ingreso) {
-                    tiempoGuarda = ((hoy - ingreso) / (1000 * 60 * 60 * 24 * 30)).toFixed(1);
-                }
+const camposExcelNuevo = {
+    numero: 'n°',
+    interno: 'codigo',
+    patente: 'dominio',
+    vehiculo: 'vehiculo',
+    categoria: 'categoria',
+    anio: 'ano',
+    color: 'color',
+    chasis: 'chasis',
+    motor: 'motor',
+    estado: 'estado',
+    ubicacion: 'donde esta',
+    clienteOriginal: 'cliente',
+    siniestro: 'siniestro',
+    diasOrigen: 'dias',
+    tarifaDiaOrigen: 'tarifa por dia',
+    importeOrigen: 'importe',
+    fechaIngreso: 'ingreso',
+    fechaEgreso: 'salida',
+    alta: 'alta',
+    alistamiento: 'alistamiento'
+};
+
+function procesarBaseDatos(filas, columnas, nuevoFormato) {
+    const posiciones = nuevoFormato
+        ? Object.entries(camposExcelNuevo).map(([campo, encabezado]) => [campo, columnas.get(encabezado)])
+        : Object.entries({
+            patente: 0, interno: 1, clienteOriginal: columnas.get('cliente') ?? 2,
+            fotos: 3, siniestro: 5, marca: 6, modelo: 7, categoria: 9,
+            chasis: 11, color: 12, ubicacion: 13, fechaIngreso: 113, retira: 128, fechaEgreso: 129
+        });
+
+    return filas.map((fila, index) => {
+        const datos = Object.fromEntries(posiciones.map(([campo, posicion]) => [campo, fila[posicion] ?? '']));
+        const salida = datos.fechaEgreso === '0' ? '' : datos.fechaEgreso || '';
+        const ingreso = parseExcelDate(datos.fechaIngreso, nuevoFormato);
+        const egreso = parseExcelDate(salida, nuevoFormato);
+        const tipo = tipoVehiculoMap[String(datos.categoria).trim().toUpperCase()] || datos.categoria;
+
+        const registro = {
+            ...datos,
+            cant: index + 1,
+            compania: resolverClienteExcel(datos.clienteOriginal),
+            siniestro: datos.siniestro || '0',
+            chasis: datos.chasis || '',
+            fechaIngreso: ingreso ? formatDateInput(ingreso) : datos.fechaIngreso || '',
+            fechaEgreso: egreso ? formatDateInput(egreso) : salida,
+            ingresa: '',
+            retira: datos.retira || '',
+            tipo
+        };
+
+        if (nuevoFormato) {
+            const alta = parseExcelDate(datos.alta, true);
+            if (alta) {
+                const hora = String(alta.getHours()).padStart(2, '0');
+                const minuto = String(alta.getMinutes()).padStart(2, '0');
+                registro.alta = formatDateInput(alta) + ' ' + hora + ':' + minuto;
             }
-        } else {
-            if (fechaEgreso && fechaEgreso !== 0 && fechaIngreso && fechaIngreso !== 0) {
-                const egreso = parseExcelDate(fechaEgreso);
-                const ingreso = parseExcelDate(fechaIngreso);
-                if (egreso && ingreso) {
-                    tiempoEstadia = ((egreso - ingreso) / (1000 * 60 * 60 * 24 * 30)).toFixed(1);
-                }
-            }
+            return registro;
         }
 
-        return {
-            cant: index + 1,
-            cantidad: index + 1,
-            compania: compania,
-            siniestro: siniestro,
-            chasis: chasis,
-            vehiculo: vehiculo,
-            patente: patente,
-            interno: interno,
-            color: color,
-            ubicacion: ubicacion,
-            fechaIngreso: formatExcelDate(fechaIngreso),
-            fechaEgreso: formatExcelDate(fechaEgreso),
-            ingresa: '',
-            retira: retira,
-            tipo: tipo,
-            fotos: fotos,
-            recuperador: '',
-            tiempoGuarda: tiempoGuarda,
-            tiempoEstadia: tiempoEstadia,
-            empresa: empresa,
-            interno2: interno2
-        };
+        const modelo = String(datos.modelo);
+        registro.vehiculo = (datos.marca + ' ' + modelo).trim();
+        registro.empresa = modelo.substring(0, 2);
+        registro.interno2 = modelo.slice(-3);
+        registro.recuperador = '';
+        if (ingreso) {
+            const mesEnMilisegundos = 30 * 86400000;
+            if (!registro.chasis || registro.chasis === '0') {
+                registro.tiempoGuarda = ((new Date() - ingreso) / mesEnMilisegundos).toFixed(1);
+            } else if (egreso) {
+                registro.tiempoEstadia = ((egreso - ingreso) / mesEnMilisegundos).toFixed(1);
+            }
+        }
+        return registro;
     });
 }
 
-function parseExcelDate(value) {
-    if (!value) return null;
-    if (value instanceof Date) return value;
-    if (typeof value === 'number') {
-        const epoch = new Date(1899, 11, 30);
-        return new Date(epoch.getTime() + value * 86400000);
-    }
-    const parts = String(value).split('/');
-    if (parts.length === 3) {
-        const d = new Date(parts[2], parts[1] - 1, parts[0]);
-        if (!isNaN(d.getTime())) return d;
-    }
-    const parsed = new Date(value);
-    return isNaN(parsed.getTime()) ? null : parsed;
-}
+function parseExcelDate(valor, mesPrimero = false) {
+    if (!valor || valor === '0') return null;
+    if (valor instanceof Date) return Number.isNaN(valor.getTime()) ? null : valor;
 
-function formatExcelDate(value) {
-    const date = parseExcelDate(value);
-    if (!date) return value || '';
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-    return day + '/' + month + '/' + year;
+    const texto = String(valor).trim();
+    if (typeof valor === 'number' || /^\d{5,7}(?:\.\d+)?$/.test(texto)) {
+        const serial = Number(valor);
+        if (!Number.isFinite(serial) || serial <= 0 || serial > 2958465) return null;
+        const utc = new Date(Date.UTC(1899, 11, 30) + Math.round(serial * 86400000));
+        return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate(),
+            utc.getUTCHours(), utc.getUTCMinutes(), utc.getUTCSeconds());
+    }
+
+    const partes = /^(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?$/i.exec(texto);
+    if (partes) {
+        const [, primero, segundo, anioTexto, hora = '0', minuto = '0', segundoHora = '0', meridiano] = partes;
+        const anio = Number(anioTexto) + (anioTexto.length === 2 ? 2000 : 0);
+        const mes = Number(mesPrimero ? primero : segundo);
+        const dia = Number(mesPrimero ? segundo : primero);
+        let horas = Number(hora);
+        if (meridiano) {
+            if (horas < 1 || horas > 12) return null;
+            horas = horas % 12 + (meridiano.toUpperCase() === 'PM' ? 12 : 0);
+        }
+        if (horas > 23 || Number(minuto) > 59 || Number(segundoHora) > 59) return null;
+        const fecha = new Date(anio, mes - 1, dia, horas, Number(minuto), Number(segundoHora));
+        return fecha.getFullYear() === anio && fecha.getMonth() === mes - 1 && fecha.getDate() === dia ? fecha : null;
+    }
+
+    const fecha = new Date(/^\d{4}-\d{2}-\d{2}$/.test(texto) ? texto + 'T00:00:00' : texto);
+    return Number.isNaN(fecha.getTime()) ? null : fecha;
 }
 
 function formatDateInput(date) {
@@ -398,109 +544,57 @@ function formatDateInput(date) {
     return day + '/' + month + '/' + year;
 }
 
-function renderBaseDatos(data) {
-    let html = '';
-    data.forEach(row => {
-        html += '<tr>';
-        html += '<td>' + row.cant + '</td>';
-        html += '<td>' + row.compania + '</td>';
-        html += '<td>' + row.siniestro + '</td>';
-        html += '<td>' + row.chasis + '</td>';
-        html += '<td>' + row.vehiculo + '</td>';
-        html += '<td>' + row.patente + '</td>';
-        html += '<td>' + row.interno + '</td>';
-        html += '<td>' + row.color + '</td>';
-        html += '<td>' + row.ubicacion + '</td>';
-        html += '<td>' + row.fechaIngreso + '</td>';
-        html += '<td>' + row.fechaEgreso + '</td>';
-        html += '<td>' + row.ingresa + '</td>';
-        html += '<td>' + row.retira + '</td>';
-        html += '<td>' + row.tipo + '</td>';
-        html += '<td>' + row.fotos + '</td>';
-        html += '<td>' + row.recuperador + '</td>';
-        html += '<td>' + row.tiempoGuarda + '</td>';
-        html += '<td>' + row.tiempoEstadia + '</td>';
-        html += '<td>' + row.empresa + '</td>';
-        html += '<td>' + row.interno2 + '</td>';
-        html += '</tr>';
-    });
-    if (data.length === 0) {
-        html = '<tr class="empty-state"><td colspan="20">No hay datos para mostrar</td></tr>';
+const columnasVistaAnterior = [
+    ['Cant', 'cant'], ['Compañía', 'compania'], ['Siniestro', 'siniestro'], ['Chasis', 'chasis'],
+    ['Vehículo', 'vehiculo'], ['Patente', 'patente'], ['Interno', 'interno'], ['Color', 'color'],
+    ['Ubicación', 'ubicacion'], ['Fecha de ingreso', 'fechaIngreso'], ['Fecha de egreso', 'fechaEgreso'],
+    ['Ingresa', 'ingresa'], ['Retira', 'retira'], ['Tipo', 'tipo'], ['Fotos', 'fotos'],
+    ['Recuperador', 'recuperador'], ['Tiempo de guarda', 'tiempoGuarda'], ['Tiempo de estadía', 'tiempoEstadia'],
+    ['Empresa', 'empresa'], ['Interno_2', 'interno2']
+];
+
+const columnasVistaNueva = [
+    ['N.°', 'numero'], ['Código', 'interno'], ['Dominio', 'patente'], ['Vehículo', 'vehiculo'],
+    ['Categoría de origen', 'categoria'], ['Tipo de facturación', 'tipo'], ['Año', 'anio'],
+    ['Color', 'color'], ['Chasis', 'chasis'], ['Motor', 'motor'], ['Estado', 'estado'],
+    ['Ubicación', 'ubicacion'], ['Cliente de origen', 'clienteOriginal'], ['Compañía', 'compania'],
+    ['Siniestro', 'siniestro'], ['Días de origen', 'diasOrigen'], ['Tarifa diaria de origen', 'tarifaDiaOrigen'],
+    ['Importe de origen', 'importeOrigen'], ['Ingreso', 'fechaIngreso'], ['Salida', 'fechaEgreso'],
+    ['Alta', 'alta'], ['Alistamiento', 'alistamiento']
+];
+
+function renderTablaVehiculos(cuerpo, filas, columnas, mensajeVacio) {
+    const encabezado = cuerpo.closest('table').tHead;
+    encabezado.innerHTML = '<tr>' + columnas.map(([titulo]) => '<th scope="col">' + titulo + '</th>').join('') + '</tr>';
+    if (filas.length === 0) {
+        cuerpo.innerHTML = '<tr class="empty-state"><td colspan="' + columnas.length + '">' + mensajeVacio + '</td></tr>';
+        return;
     }
-    bdBody.innerHTML = html;
+
+    cuerpo.innerHTML = filas.map(fila => {
+        const celdas = columnas.map(([, campo]) => {
+            const valor = String(fila[campo] ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return '<td>' + valor + '</td>';
+        });
+        return '<tr>' + celdas.join('') + '</tr>';
+    }).join('');
+}
+
+function renderBaseDatos(data) {
+    const columnas = formatoExcelNuevo ? columnasVistaNueva : columnasVistaAnterior;
+    renderTablaVehiculos(bdBody, data, columnas, 'No hay datos para mostrar');
     bdTotal.textContent = data.length + ' registros';
 }
 
 function renderResultado(data) {
-    const compania = filtroCompania.value;
-    const tarifa = companiasTarifas.find(c => c.compania.toUpperCase() === compania.toUpperCase());
-
-    let html = '';
-    data.forEach(row => {
-        let importe = '';
-        let mv = '';
-        let ma = '';
-
-        if (tarifa) {
-            const tipo = row.tipo;
-            switch(tipo) {
-                case 'Auto':
-                    importe = tarifa.auto;
-                    mv = tarifa.autoMoreno;
-                    ma = tarifa.auto;
-                    break;
-                case '4x4':
-                    importe = tarifa.cuatroXcuatro;
-                    mv = tarifa.cuatroXcuatroMoreno;
-                    ma = tarifa.cuatroXcuatro;
-                    break;
-                case 'Moto':
-                    importe = tarifa.moto;
-                    mv = tarifa.motoMoreno;
-                    ma = tarifa.moto;
-                    break;
-                case 'Camión':
-                    importe = tarifa.camion;
-                    mv = tarifa.camionMoreno;
-                    ma = tarifa.camion;
-                    break;
-                default:
-                    importe = tarifa.auto;
-                    mv = tarifa.autoMoreno;
-                    ma = tarifa.auto;
-            }
-        }
-
-        html += '<tr>';
-        html += '<td>' + row.cant + '</td>';
-        html += '<td>' + row.compania + '</td>';
-        html += '<td>' + row.siniestro + '</td>';
-        html += '<td>' + row.chasis + '</td>';
-        html += '<td>' + row.vehiculo + '</td>';
-        html += '<td>' + row.patente + '</td>';
-        html += '<td>' + row.interno + '</td>';
-        html += '<td>' + row.color + '</td>';
-        html += '<td>' + row.ubicacion + '</td>';
-        html += '<td>' + row.fechaIngreso + '</td>';
-        html += '<td>' + row.fechaEgreso + '</td>';
-        html += '<td>' + row.ingresa + '</td>';
-        html += '<td>' + row.retira + '</td>';
-        html += '<td>' + row.tipo + '</td>';
-        html += '<td>' + row.fotos + '</td>';
-        html += '<td>' + row.recuperador + '</td>';
-        html += '<td>' + row.tiempoGuarda + '</td>';
-        html += '<td>' + row.tiempoEstadia + '</td>';
-        html += '<td>' + row.empresa + '</td>';
-        html += '<td>' + row.interno2 + '</td>';
-        html += '<td>' + importe + '</td>';
-        html += '<td>' + mv + '</td>';
-        html += '<td>' + ma + '</td>';
-        html += '</tr>';
+    const tarifa = buscarTarifa(filtroCompania.value);
+    const filas = data.map(row => {
+        const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
+        return { ...row, importe: general, mv: moreno, ma: general };
     });
-    if (data.length === 0) {
-        html = '<tr class="empty-state"><td colspan="23">No hay registros que coincidan con el filtro</td></tr>';
-    }
-    resultadoBody.innerHTML = html;
+    const columnas = formatoExcelNuevo ? columnasVistaNueva : columnasVistaAnterior;
+    renderTablaVehiculos(resultadoBody, filas, [...columnas, ['Importe', 'importe'], ['MV', 'mv'], ['MA', 'ma']],
+        'No hay registros que coincidan con el filtro');
     resultadoTotal.textContent = data.length + ' registros';
 }
 
@@ -518,7 +612,7 @@ function renderTiposVehiculo() {
 
 function renderCompanias() {
     let html = '';
-    companiasTarifas.forEach((item) => {
+    companiasTarifas.forEach((item, indice) => {
         html += '<tr>';
         html += '<td>' + item.compania + '</td>';
         html += '<td>' + item.auto + '</td>';
@@ -536,6 +630,12 @@ function renderCompanias() {
         html += '<td>' + item.utilitarioMoreno + '</td>';
         html += '<td>' + item.motoMoreno + '</td>';
         html += '<td>' + item.camionMoreno + '</td>';
+        html += '<td>';
+        if (companiasConDatosPendientes.has(claveCompania(item.compania))) {
+            const etiqueta = item.tipoCobro ? 'Editar datos' : 'Completar datos';
+            html += '<button type="button" class="btn btn-secondary" data-editar-compania="' + indice + '">' + etiqueta + '</button>';
+        }
+        html += '</td>';
         html += '</tr>';
     });
     companiasBody.innerHTML = html;
@@ -567,9 +667,38 @@ const modalNuevaCompania = document.getElementById('modal-nueva-compania');
 const btnCerrarModal = document.getElementById('btn-cerrar-modal');
 const btnCancelarModal = document.getElementById('btn-cancelar-modal');
 const formNuevaCompania = document.getElementById('form-nueva-compania');
+const tituloModalCompania = document.getElementById('titulo-modal-compania');
+const camposFijosCompania = ['compania', ...camposTarifaGeneral];
+const camposOpcionalesAlEditar = [
+    'razonSocial', 'cuit', ...camposTarifaGeneral.map(campo => campo + 'Moreno')
+];
+const sufijosCamposCompania = { razonSocial: 'razon-social', tipoCobro: 'tipo-cobro' };
+let companiaEnEdicion = null;
 
-btnNuevaCompania.addEventListener('click', () => {
+function abrirFormularioCompania(compania = null) {
+    companiaEnEdicion = compania;
+    formNuevaCompania.reset();
+    tituloModalCompania.textContent = compania ? 'Datos de ' + compania.compania : 'Nueva Compañía';
+
+    for (const campo of [...camposFijosCompania, ...Object.keys(datosCompaniaPendientes)]) {
+        const input = document.getElementById('nc-' + (sufijosCamposCompania[campo] ?? campo));
+        if (camposFijosCompania.includes(campo)) input.readOnly = Boolean(compania);
+        if (camposOpcionalesAlEditar.includes(campo)) {
+            input.required = !compania;
+            const label = input.labels[0];
+            const nombre = label.textContent.replace(/ \*$/, '');
+            label.textContent = input.required ? nombre + ' *' : nombre;
+        }
+        if (compania) input.value = compania[campo] ?? '';
+    }
     modalNuevaCompania.style.display = 'flex';
+}
+
+btnNuevaCompania.addEventListener('click', () => abrirFormularioCompania());
+
+companiasBody.addEventListener('click', (e) => {
+    const boton = e.target.closest('[data-editar-compania]');
+    if (boton) abrirFormularioCompania(companiasTarifas[Number(boton.dataset.editarCompania)]);
 });
 
 btnCerrarModal.addEventListener('click', () => {
@@ -608,18 +737,25 @@ formNuevaCompania.addEventListener('submit', (e) => {
         camionMoreno: document.getElementById('nc-camionMoreno').value.trim()
     };
 
-    if (!nuevaCompania.compania || !nuevaCompania.razonSocial || !nuevaCompania.cuit) {
+    if (!nuevaCompania.compania || !nuevaCompania.tipoCobro || !nuevaCompania.tc ||
+        (!companiaEnEdicion && (!nuevaCompania.razonSocial || !nuevaCompania.cuit))) {
         alert('Completá los campos obligatorios (*)');
         return;
     }
 
-    const existe = companiasTarifas.find(c => c.compania.toUpperCase() === nuevaCompania.compania.toUpperCase());
-    if (existe) {
+    const existe = buscarTarifa(nuevaCompania.compania);
+    if (existe && existe !== companiaEnEdicion) {
         alert('Ya existe una compañía con ese nombre');
         return;
     }
 
-    agregarCompania(nuevaCompania);
+    if (companiaEnEdicion) {
+        Object.assign(companiaEnEdicion, nuevaCompania);
+        saveToStorage(COMPANIAS_TARIFAS_STORAGE_KEY, companiasTarifas);
+        renderCompanias();
+    } else {
+        agregarCompania(nuevaCompania);
+    }
     
     formNuevaCompania.reset();
     modalNuevaCompania.style.display = 'none';
@@ -632,7 +768,7 @@ function exportarPDF() {
     }
 
     const compania = filtroCompania.value;
-    const tarifa = companiasTarifas.find(c => c.compania.toUpperCase() === compania.toUpperCase());
+    const tarifa = buscarTarifa(compania);
 
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF('landscape', 'mm', 'a4');
@@ -733,16 +869,7 @@ function exportarPDF() {
     ];
 
     const tableData = datosFiltrados.map(row => {
-        let importe = '', mv = '', ma = '';
-        if (tarifa) {
-            switch(row.tipo) {
-                case 'Auto': importe = tarifa.auto; mv = tarifa.autoMoreno; ma = tarifa.auto; break;
-                case '4x4': importe = tarifa.cuatroXcuatro; mv = tarifa.cuatroXcuatroMoreno; ma = tarifa.cuatroXcuatro; break;
-                case 'Moto': importe = tarifa.moto; mv = tarifa.motoMoreno; ma = tarifa.moto; break;
-                case 'Camión': importe = tarifa.camion; mv = tarifa.camionMoreno; ma = tarifa.camion; break;
-                default: importe = tarifa.auto; mv = tarifa.autoMoreno; ma = tarifa.auto;
-            }
-        }
+        const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
         return {
             cant: row.cant,
             siniestro: row.siniestro,
@@ -754,9 +881,9 @@ function exportarPDF() {
             fechaEgreso: row.fechaEgreso,
             ubicacion: row.ubicacion,
             tipo: row.tipo,
-            importe: importe,
-            mv: mv,
-            ma: ma
+            importe: general,
+            mv: moreno,
+            ma: general
         };
     });
 
@@ -800,7 +927,19 @@ function exportarExcel() {
     }
 
     const compania = filtroCompania.value;
-    const tarifa = companiasTarifas.find(c => c.compania.toUpperCase() === compania.toUpperCase());
+    const tarifa = buscarTarifa(compania);
+    if (!tarifa?.tipoCobro) {
+        alert('Configurá el tipo de cobro de ' + compania + ' en Compañías y Tarifas antes de exportar a Excel.');
+        return;
+    }
+    const montosPorFila = datosFiltrados.map(row => {
+        const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
+        return parsearMoneda(row.ubicacion === 'MO' ? moreno : general);
+    });
+    if (montosPorFila.some(monto => !Number.isFinite(monto))) {
+        alert('Revisá las tarifas de ' + compania + ', incluidas las de Moreno si hay vehículos con ubicación MO.');
+        return;
+    }
 
     const wb = XLSX.utils.book_new();
     const wsData = [];
@@ -905,11 +1044,10 @@ function exportarExcel() {
     row4.push(cell(tarifa ? parseFloat(tarifa.moto.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
     row4.push(cell(tarifa ? parseFloat(tarifa.camion.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
     for (let i = 0; i < 3; i++) row4.push(cell('', { fill: fillWhite, border: borderThin }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.autoMoreno.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.cuatroXcuatroMoreno.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.utilitarioMoreno.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.motoMoreno.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.camionMoreno.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
+    for (const campo of camposTarifaGeneral) {
+        const valor = tarifa[campo + 'Moreno'];
+        row4.push(cell(valor ? parsearMoneda(valor) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
+    }
     row4.push(cell('', { fill: fillWhite, border: borderThin }));
     row4.push(cell('', { fill: fillWhite, border: borderThin }));
     row4.push(cell(tarifa ? tarifa.tipoCobro : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
@@ -940,21 +1078,7 @@ function exportarExcel() {
     datosFiltrados.forEach((row, idx) => {
         
         let importe = 0, mv = 0, ma = 0;
-        let montoTipo = 0;
-        if (tarifa) {
-            switch(row.tipo) {
-                case 'Auto': 
-                    montoTipo = parsearMoneda(row.ubicacion != "MO" ? tarifa.auto : tarifa.autoMoreno); break;
-                case '4x4': 
-                    montoTipo = parsearMoneda(row.ubicacion != "MO" ? tarifa.cuatroXcuatro : tarifa.cuatroXcuatroMoreno); break;
-                case 'Moto': 
-                    montoTipo = parsearMoneda(row.ubicacion != "MO" ? tarifa.moto : tarifa.motoMoreno); break;
-                case 'Camión': 
-                    montoTipo = parsearMoneda(row.ubicacion != "MO" ? tarifa.camion : tarifa.camionMoreno); break;
-                default: 
-                    montoTipo = parsearMoneda(row.ubicacion != "MO" ? tarifa.auto : tarifa.autoMoreno); break;
-            }
-        }
+        const montoTipo = montosPorFila[idx];
 
         const fechaEgreso = parseExcelDate(row.fechaEgreso);
         const fechaIngreso = parseExcelDate(row.fechaIngreso);
