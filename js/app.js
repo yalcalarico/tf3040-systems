@@ -354,7 +354,7 @@ function procesarArchivo(file) {
         const data = new Uint8Array(e.target.result);
         const workbook = XLSX.read(data, { type: 'array', raw: true });
         const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-        const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+        const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1, blankrows: false });
 
         if (jsonData.length === 0) return;
 
@@ -573,6 +573,9 @@ function renderTablaVehiculos(cuerpo, filas, columnas, mensajeVacio) {
 
     cuerpo.innerHTML = filas.map(fila => {
         const celdas = columnas.map(([, campo]) => {
+            if (campo === 'compania' && (!fila.compania || !buscarTarifa(fila.compania))) {
+                return '<td>??????????????</td>';
+            }
             const valor = String(fila[campo] ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             return '<td>' + valor + '</td>';
         });
