@@ -155,7 +155,16 @@ function buscarTarifa(compania) {
 function resolverClienteExcel(valor) {
     const nombre = String(valor || '').trim();
     const clave = nombre.replace(/\s+/g, ' ').toUpperCase();
-    return clientesExcel.get(clave) ?? buscarTarifa(clave)?.compania ?? aliasCompanias[clave] ?? nombre;
+    const coincidenciaExacta = clientesExcel.get(clave) ?? buscarTarifa(clave)?.compania ?? aliasCompanias[clave];
+    if (coincidenciaExacta !== undefined) return coincidenciaExacta;
+
+    let aliasMasEspecifico = '';
+    for (const alias of clientesExcel.keys()) {
+        if (alias.length > aliasMasEspecifico.length && clave.includes(alias.toUpperCase())) {
+            aliasMasEspecifico = alias;
+        }
+    }
+    return clientesExcel.get(aliasMasEspecifico) ?? nombre;
 }
 
 const campoTarifaPorTipo = new Map([
