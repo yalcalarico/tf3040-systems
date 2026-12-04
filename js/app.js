@@ -211,6 +211,7 @@ const btnFacturar = document.getElementById('btn-facturar');
 const cardResultado = document.getElementById('card-resultado-filtrado');
 const resultadoBody = document.getElementById('resultado-body');
 const resultadoTotal = document.getElementById('resultado-total');
+const resultadoImporteTotal = document.getElementById('resultado-importe-total');
 const btnExportPdf = document.getElementById('btn-export-pdf');
 const btnExportExcel = document.getElementById('btn-export-excel');
 
@@ -313,7 +314,7 @@ filtroDesde.addEventListener('change', () => {
         const hoy = new Date();
         filtroMesCurso.value = formatDateInput(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
 
-        const mesAdelantado = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 1);
+        const mesAdelantado = new Date(fecha.getFullYear(), fecha.getMonth() + 1, 1);
         filtroMesAdelantado.value = mesAdelantado.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' });
     } else {
         filtroFinMes.value = '';
@@ -598,12 +599,36 @@ function renderBaseDatos(data) {
     bdTotal.textContent = data.length + ' registros';
 }
 
-function renderResultado(data) {
-    const tarifa = buscarTarifa(filtroCompania.value);
-    const filas = data.map(row => {
-        const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
-        return { ...row, importe: general, mv: moreno, ma: general };
+function calcularResumenFacturacion(data, tarifa, desde, hasta) {
+    if (data.length === 0) return { filas: data, total: formatearMoneda(0) };
+
+    if (!desde || !hasta) {
+        return { filas: data, aviso: 'Seleccioná el período para calcular el total.' };
+    }
+
+    const montos = data.map(row => montoFacturacionFila(row, tarifa));
+    if (!tarifa?.tipoCobro || montos.some(monto => !Number.isFinite(monto))) {
+        return { filas: data, aviso: 'Revisá el tipo de cobro y las tarifas antes de calcular el total.' };
+    }
+
+    const calculos = data.map((row, index) => calcularFacturacionFila(row, montos[index], tarifa.tipoCobro, desde, hasta));
+    const suma = calculos.reduce((acumulado, fila) => acumulado + fila.importe, 0);
+    if (!Number.isFinite(suma) || calculos.some(({ mv, ma }) => !Number.isFinite(mv) || !Number.isFinite(ma))) {
+        return { filas: data, aviso: 'Revisá las fechas de los registros antes de calcular el total.' };
+    }
+
+    const filas = data.map((row, index) => {
+        const { importe, mv, ma } = calculos[index];
+        return { ...row, importe: formatearMoneda(importe), mv: formatearMoneda(mv), ma: formatearMoneda(ma) };
     });
+    return { filas, total: formatearMoneda(suma) };
+}
+
+function renderResultado(data) {
+    const { filas, total, aviso } = calcularResumenFacturacion(
+        data, buscarTarifa(filtroCompania.value), parseExcelDate(filtroDesde.value), parseExcelDate(filtroFinMes.value)
+    );
+    resultadoImporteTotal.textContent = aviso ?? 'Total facturado: ' + total;
     const columnas = formatoExcelNuevo ? columnasVistaNueva : columnasVistaAnterior;
     renderTablaVehiculos(resultadoBody, filas, [...columnas, ['Importe', 'importe'], ['MV', 'mv'], ['MA', 'ma']],
         'No hay registros que coincidan con el filtro');
@@ -781,6 +806,9 @@ function exportarPDF() {
 
     const compania = filtroCompania.value;
     const tarifa = buscarTarifa(compania);
+    const { filas, total, aviso } = calcularResumenFacturacion(
+        datosFiltrados, tarifa, parseExcelDate(filtroDesde.value), parseExcelDate(filtroFinMes.value)
+    );
 
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF('landscape', 'mm', 'a4');
@@ -861,6 +889,7 @@ function exportarPDF() {
     doc.setFontSize(9);
     doc.setFont(undefined, 'bold');
     doc.text('Total a Facturar', margin + 5, y + 6);
+    doc.text(aviso ?? total, pageWidth - margin - 5, y + 6, { align: 'right' });
 
     y += 12;
 
@@ -880,29 +909,10 @@ function exportarPDF() {
         { header: 'MA', dataKey: 'ma' }
     ];
 
-    const tableData = datosFiltrados.map(row => {
-        const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
-        return {
-            cant: row.cant,
-            siniestro: row.siniestro,
-            chasis: row.chasis,
-            vehiculo: row.vehiculo,
-            patente: row.patente,
-            interno: row.interno,
-            fechaIngreso: row.fechaIngreso,
-            fechaEgreso: row.fechaEgreso,
-            ubicacion: row.ubicacion,
-            tipo: row.tipo,
-            importe: general,
-            mv: moreno,
-            ma: general
-        };
-    });
-
     doc.autoTable({
         startY: y,
         head: [tableColumns.map(col => col.header)],
-        body: tableData.map(row => tableColumns.map(col => row[col.dataKey] || '')),
+        body: filas.map(row => tableColumns.map(col => row[col.dataKey] || '')),
         theme: 'grid',
         styles: {
             fontSize: 7,
@@ -932,6 +942,34 @@ function formatearMoneda(num) {
     return '$' + num.toLocaleString('es-AR');
 }
 
+function montoFacturacionFila(row, tarifa) {
+    const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
+    return parsearMoneda(row.ubicacion === 'MO' ? moreno : general);
+}
+
+function calcularFacturacionFila(row, montoTipo, tipoCobro, desde, hasta, registrar) {
+    tipoCobro = tipoCobro.toLowerCase();
+    const fechaEgreso = parseExcelDate(row.fechaEgreso);
+    const fechaIngreso = parseExcelDate(row.fechaIngreso);
+    registrar?.('fechaIngreso:', fechaIngreso, 'filtroDesde:', desde, 'hasta:', hasta, 'fechaEgreso:', fechaEgreso);
+    const ingresoPosteriorAlInicio = fechaIngreso > desde;
+    const diaUTC = fecha => Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+    const diasDesdeIngreso = ingresoPosteriorAlInicio && hasta ? (diaUTC(hasta) - diaUTC(fechaIngreso)) / 86400000 : '';
+    const diasPermanenciaParcial = tipoCobro.includes("mes adelanto") ? '' : (row.fechaEgreso && fechaEgreso.getMonth() === hasta.getMonth() && fechaEgreso.getFullYear() === hasta.getFullYear() ? (31 - new Date(hasta - fechaEgreso).getDate()) : '');
+
+    registrar?.('diasDesdeIngreso:', diasDesdeIngreso, 'diasPermanenciaParcial:', diasPermanenciaParcial);
+    const mv = row.siniestro != "" ? ( !row.fechaEgreso ? montoTipo : (montoTipo * Math.ceil((fechaEgreso?.getDate() / 31)))) : 0;
+    const ma = fechaIngreso < desde ? mv : montoTipo * Math.ceil(1 - (fechaIngreso?.getDate() / 31));
+
+    const mvProrrateado = diasDesdeIngreso === '' ? mv : Math.round(mv * diasDesdeIngreso / 31);
+    const importe = row.fechaEgreso ? 0
+        : tipoCobro.includes('mes vencido') ? mvProrrateado
+        : ingresoPosteriorAlInicio ? mvProrrateado + ma : ma;
+
+    registrar?.('importe:', importe, 'mv:', mv, 'ma:', ma, 'montoTipo:', montoTipo, 'aaa', mvProrrateado, 'bbb', mvProrrateado + ma, 'ccc', mv, 'ddd', ma);
+    return { importe, mv, ma, diasDesdeIngreso, diasPermanenciaParcial };
+}
+
 function exportarExcel() {
     if (datosFiltrados.length === 0) {
         alert('No hay datos para exportar');
@@ -944,10 +982,7 @@ function exportarExcel() {
         alert('Configurá el tipo de cobro de ' + compania + ' en Compañías y Tarifas antes de exportar a Excel.');
         return;
     }
-    const montosPorFila = datosFiltrados.map(row => {
-        const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
-        return parsearMoneda(row.ubicacion === 'MO' ? moreno : general);
-    });
+    const montosPorFila = datosFiltrados.map(row => montoFacturacionFila(row, tarifa));
     if (montosPorFila.some(monto => !Number.isFinite(monto))) {
         alert('Revisá las tarifas de ' + compania + ', incluidas las de Moreno si hay vehículos con ubicación MO.');
         return;
@@ -1089,24 +1124,11 @@ function exportarExcel() {
     // Filas de datos con fórmulas
     datosFiltrados.forEach((row, idx) => {
         
-        let importe = 0, mv = 0, ma = 0;
         const montoTipo = montosPorFila[idx];
-
-        const fechaEgreso = parseExcelDate(row.fechaEgreso);
-        const fechaIngreso = parseExcelDate(row.fechaIngreso);
-        const hasta = parseExcelDate(filtroFinMes.value);
-
-        let diasDesdeIngreso = fechaIngreso > parseExcelDate(filtroDesde.value) ? new Date(hasta - fechaIngreso).getDate() : '';
-        let diasPermanenciaParcial = tarifa.tipoCobro.toLowerCase().includes("mes adelanto") ? '' : (row.fechaEgreso && fechaEgreso.getMonth() === hasta.getMonth() && fechaEgreso.getFullYear() === hasta.getFullYear() ? (31 - new Date(hasta - fechaEgreso).getDate()) : '');
-
-        mv = row.siniestro != "" ? ( !row.fechaEgreso ? montoTipo : (montoTipo * Math.ceil((fechaEgreso?.getDate() / 31)))) : 0; 
-        ma = fechaIngreso < parseExcelDate(filtroDesde.value) ? mv : montoTipo * Math.ceil(1 - (fechaIngreso?.getDate() / 31));
-
-        importe = !row.fechaEgreso ? (
-            diasDesdeIngreso !== '' ? (tarifa.tipoCobro.toLowerCase().includes('mes vencido') ? mv * Math.ceil(diasDesdeIngreso / 31) : mv + ma) : (tarifa.tipoCobro.toLowerCase().includes('mes vencido') ? mv : 0)
-        ) : 0; 
-
-
+        const { importe, mv, ma, diasDesdeIngreso, diasPermanenciaParcial } = calcularFacturacionFila(
+            row, montoTipo, tarifa.tipoCobro, parseExcelDate(filtroDesde.value), parseExcelDate(filtroFinMes.value),
+            (...args) => console.log(...args)
+        );
         const dataRow = [];
         dataRow.push(cell(row.cant, { border: borderThin }));
         dataRow.push(cell(row.siniestro, { border: borderThin }));

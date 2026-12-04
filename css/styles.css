@@ -220,6 +220,10 @@ body {
     min-width: 0;
 }
 
+#card-resultado-filtrado .card-header-left {
+    flex-wrap: wrap;
+}
+
 .card-header-left h3 {
     white-space: nowrap;
 }
