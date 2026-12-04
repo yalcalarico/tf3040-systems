@@ -34,33 +34,32 @@ const tipoVehiculoMapDefault = {
 };
 
 const datosCompaniaPendientes = {
-    razonSocial: '', cuit: '', direccion: '', tipoCobro: '', tc: '',
-    autoMoreno: '', cuatroXcuatroMoreno: '', utilitarioMoreno: '', motoMoreno: '', camionMoreno: ''
+    razonSocial: '', cuit: '', direccion: '', tipoCobro: '', tc: ''
 };
 
 const companiasTarifasDefault = [
-    { compania: 'ALLIANZ', auto: '$72.000', cuatroXcuatro: '$94.216', utilitario: '$94.216', moto: '$36.083', camion: '$130.824', razonSocial: 'Allianz Arg. Cia. De Seguros', cuit: '30-50003721-7', direccion: 'Av.Corrientes 299 Caba', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$39.600', cuatroXcuatroMoreno: '$51.700', utilitarioMoreno: '$51.700', motoMoreno: '$19.800', camionMoreno: '$72.000' },
-    { compania: 'CHUBB', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Ace Seguro SA', cuit: '30-50001626-0', direccion: 'Av.L.N.Alem 855 Piso 19- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'Berkley', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Berkley International Seguros SA', cuit: '30-50003578-8', direccion: 'Facturación:Mitre 699/ Rosario-Santa Fé// Oficina Bs.As: Carlos Pellegrini 1023 cp: 1009 CABA // hasta las 14 horas.', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'LA SEGUNDA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'La Segunda Coop. LTDA de Seg. Grales.', cuit: '30-50001770-4', direccion: 'Facturación: Juan. M Rosas 957 - Rosario-Santa Fé, // Oficina Bs.As: Independencia 3977', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'LIBRA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'LIBRA', cuit: '30-71233282-0', direccion: 'Oalzabal 1515 piso 11 depto 11', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'SANCOR', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Sancor', cuit: '30-50004946-0', direccion: 'Ruta Nac 34 KM 257 0, Sunchales, Santa Fe', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$65.604', cuatroXcuatroMoreno: '$85.289', utilitarioMoreno: '$85.289', motoMoreno: '$32.803', camionMoreno: '$130.100' },
-    { compania: 'INTEGRITY', auto: '$69.900', cuatroXcuatro: '$90.800', utilitario: '$90.800', moto: '$34.900', camion: '$138.600', razonSocial: 'Integrity', cuit: '30-70496198-3', direccion: 'PASEO COLON AV. 357 Piso:- Dpto:- S:- T:- M:- Caba', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'MAPFRE FLOTA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'MAPFRE Unidad de Servicios, S.A', cuit: '30-50000753-9', direccion: 'Alfrerez Bouchard 4191 1605 Munro', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'NACIÓN', auto: '$79.977', cuatroXcuatro: '$103.000', utilitario: '$103.000', moto: '$37.000', camion: '$136.500', razonSocial: 'Nación Seguros SA', cuit: '30-67856116-5', direccion: 'San Martín 913, 5°piso, CABA', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$57.047', cuatroXcuatroMoreno: '$74.164', utilitarioMoreno: '$74.164', motoMoreno: '$28.524', camionMoreno: '$114.094' },
-    { compania: 'SMG', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'SMG Cia. Arg. de Seguros SA', cuit: '30-50003196-0', direccion: 'Av.Corrientes 1865, PB- CABA', tipoCobro: 'Mes adelantado', tc: 'MA', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'ORBIS', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Orbis Compañía de seguros SA.', cuit: '30-50005666-1', direccion: 'Yerbal 1200 (B1607AHH) Villa Adelina, Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'GALICIA SEGUROS (Ex-SURA)', auto: '$60.287', cuatroXcuatro: '$97.305', utilitario: '$97.305', moto: '$33.845', camion: '$114.228', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$57.000', cuatroXcuatroMoreno: '$92.000', utilitarioMoreno: '$92.000', motoMoreno: '$32.000', camionMoreno: '$108.000' },
-    { compania: 'BAJA - SURA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'IUNIGO', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'IUNIGO', cuit: '30-71180297-1', direccion: 'Av. Leandro N. Alem 621 - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'GALENO (Directo)', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Galeno', cuit: '30-71439519-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'SEGURCOOP', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Segurcoop', cuit: '30-500057277-7', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'Triunfo', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'TRIUNFO COOPERATIVA DE SEGUROS LIMITADA', cuit: '30-50006577-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'PRUDENCIA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Prudencia', cuit: '30-50004359-4', direccion: '25 DE MAYO 489 Piso:6 1002-CIUDAD AUTONOMA BUENOS AIRES', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
-    { compania: 'PROVIDENCIA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'PROVIDENCIA', cuit: '30-67729047-8', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$69.800', cuatroXcuatroMoreno: '$91.000', utilitarioMoreno: '$91.000', motoMoreno: '$35.000', camionMoreno: '$138.500' },
+    { compania: 'ALLIANZ', auto: '$72.000', cuatroXcuatro: '$94.216', utilitario: '$94.216', moto: '$36.083', camion: '$130.824', razonSocial: 'Allianz Arg. Cia. De Seguros', cuit: '30-50003721-7', direccion: 'Av.Corrientes 299 Caba', tipoCobro: 'Mes adelantado', tc: 'MA' },
+    { compania: 'CHUBB', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Ace Seguro SA', cuit: '30-50001626-0', direccion: 'Av.L.N.Alem 855 Piso 19- CABA', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'Berkley', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Berkley International Seguros SA', cuit: '30-50003578-8', direccion: 'Facturación:Mitre 699/ Rosario-Santa Fé// Oficina Bs.As: Carlos Pellegrini 1023 cp: 1009 CABA // hasta las 14 horas.', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'LA SEGUNDA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'La Segunda Coop. LTDA de Seg. Grales.', cuit: '30-50001770-4', direccion: 'Facturación: Juan. M Rosas 957 - Rosario-Santa Fé, // Oficina Bs.As: Independencia 3977', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'LIBRA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'LIBRA', cuit: '30-71233282-0', direccion: 'Oalzabal 1515 piso 11 depto 11', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'SANCOR', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Sancor', cuit: '30-50004946-0', direccion: 'Ruta Nac 34 KM 257 0, Sunchales, Santa Fe', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'INTEGRITY', auto: '$69.900', cuatroXcuatro: '$90.800', utilitario: '$90.800', moto: '$34.900', camion: '$138.600', razonSocial: 'Integrity', cuit: '30-70496198-3', direccion: 'PASEO COLON AV. 357 Piso:- Dpto:- S:- T:- M:- Caba', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'MAPFRE FLOTA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'MAPFRE Unidad de Servicios, S.A', cuit: '30-50000753-9', direccion: 'Alfrerez Bouchard 4191 1605 Munro', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'NACIÓN', auto: '$79.977', cuatroXcuatro: '$103.000', utilitario: '$103.000', moto: '$37.000', camion: '$136.500', razonSocial: 'Nación Seguros SA', cuit: '30-67856116-5', direccion: 'San Martín 913, 5°piso, CABA', tipoCobro: 'Mes adelantado', tc: 'MA' },
+    { compania: 'SMG', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'SMG Cia. Arg. de Seguros SA', cuit: '30-50003196-0', direccion: 'Av.Corrientes 1865, PB- CABA', tipoCobro: 'Mes adelantado', tc: 'MA' },
+    { compania: 'ORBIS', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Orbis Compañía de seguros SA.', cuit: '30-50005666-1', direccion: 'Yerbal 1200 (B1607AHH) Villa Adelina, Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'GALICIA SEGUROS (Ex-SURA)', auto: '$60.287', cuatroXcuatro: '$97.305', utilitario: '$97.305', moto: '$33.845', camion: '$114.228', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'BAJA - SURA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Seguros Sura SA', cuit: '30-50000012-7', direccion: 'Cecilia Grierson 255 1º - Edificio Madero Riverside - Pto Madero- CABA', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'IUNIGO', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'IUNIGO', cuit: '30-71180297-1', direccion: 'Av. Leandro N. Alem 621 - CABA', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'GALENO (Directo)', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Galeno', cuit: '30-71439519-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'SEGURCOOP', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Segurcoop', cuit: '30-500057277-7', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'Triunfo', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'TRIUNFO COOPERATIVA DE SEGUROS LIMITADA', cuit: '30-50006577-6', direccion: 'AV. Rawson de Delepiane, Elvira 150 Piso 1° - CABA', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'PRUDENCIA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'Prudencia', cuit: '30-50004359-4', direccion: '25 DE MAYO 489 Piso:6 1002-CIUDAD AUTONOMA BUENOS AIRES', tipoCobro: 'Mes vencido', tc: 'MV' },
+    { compania: 'PROVIDENCIA', auto: '$79.977', cuatroXcuatro: '$104.267', utilitario: '$104.267', moto: '$40.103', camion: '$158.693', razonSocial: 'PROVIDENCIA', cuit: '30-67729047-8', direccion: '', tipoCobro: 'Mes vencido', tc: 'MV' },
     { compania: 'AUDATEX', auto: '$69.800', cuatroXcuatro: '$91.000', utilitario: '$91.000', moto: '$35.000', camion: '$138.500', ...datosCompaniaPendientes },
     { compania: 'LA HOLANDO', auto: '$75.147', cuatroXcuatro: '$104.246', utilitario: '$104.246', moto: '$40.103', camion: '$158.692', ...datosCompaniaPendientes },
-    { compania: 'NG SOLUCIONES', auto: '$65.604', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', razonSocial: 'NG SOLUCIONES', cuit: '', direccion: 'Ciudad Autonoma Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV', autoMoreno: '$65.604', cuatroXcuatroMoreno: '$85.289', utilitarioMoreno: '$85.289', motoMoreno: '$32.803', camionMoreno: '$130.100' },
+    { compania: 'NG SOLUCIONES', auto: '$65.604', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', razonSocial: 'NG SOLUCIONES', cuit: '', direccion: 'Ciudad Autonoma Buenos Aires', tipoCobro: 'Mes vencido', tc: 'MV' },
     { compania: 'PARTICULAR', auto: '$85.100', cuatroXcuatro: '$85.289', utilitario: '$85.289', moto: '$32.803', camion: '$130.100', ...datosCompaniaPendientes },
     { compania: 'EVOLUCIÓN SEGUROS', auto: '$75.616', cuatroXcuatro: '$98.582', utilitario: '$98.582', moto: '$37.916', camion: '$150.040', ...datosCompaniaPendientes }
 ];
@@ -175,9 +174,9 @@ const campoTarifaPorTipo = new Map([
     ['CAMIÓN', 'camion']
 ]);
 
-function tarifasPorVehiculo(tarifa, tipo) {
+function tarifaPorVehiculo(tarifa, tipo) {
     const campo = campoTarifaPorTipo.get(String(tipo).trim().toUpperCase()) ?? 'auto';
-    return { general: tarifa?.[campo] ?? '', moreno: tarifa?.[campo + 'Moreno'] ?? '' };
+    return tarifa?.[campo] ?? '';
 }
 
 let baseDatosProcesada = [];
@@ -662,11 +661,6 @@ function renderCompanias() {
         html += '<td>' + item.direccion + '</td>';
         html += '<td>' + item.tipoCobro + '</td>';
         html += '<td>' + item.tc + '</td>';
-        html += '<td>' + item.autoMoreno + '</td>';
-        html += '<td>' + item.cuatroXcuatroMoreno + '</td>';
-        html += '<td>' + item.utilitarioMoreno + '</td>';
-        html += '<td>' + item.motoMoreno + '</td>';
-        html += '<td>' + item.camionMoreno + '</td>';
         html += '<td>';
         if (companiasConDatosPendientes.has(claveCompania(item.compania))) {
             const etiqueta = item.tipoCobro ? 'Editar datos' : 'Completar datos';
@@ -706,9 +700,7 @@ const btnCancelarModal = document.getElementById('btn-cancelar-modal');
 const formNuevaCompania = document.getElementById('form-nueva-compania');
 const tituloModalCompania = document.getElementById('titulo-modal-compania');
 const camposFijosCompania = ['compania', ...camposTarifaGeneral];
-const camposOpcionalesAlEditar = [
-    'razonSocial', 'cuit', ...camposTarifaGeneral.map(campo => campo + 'Moreno')
-];
+const camposOpcionalesAlEditar = ['razonSocial', 'cuit'];
 const sufijosCamposCompania = { razonSocial: 'razon-social', tipoCobro: 'tipo-cobro' };
 let companiaEnEdicion = null;
 
@@ -766,12 +758,7 @@ formNuevaCompania.addEventListener('submit', (e) => {
         cuatroXcuatro: document.getElementById('nc-cuatroXcuatro').value.trim(),
         utilitario: document.getElementById('nc-utilitario').value.trim(),
         moto: document.getElementById('nc-moto').value.trim(),
-        camion: document.getElementById('nc-camion').value.trim(),
-        autoMoreno: document.getElementById('nc-autoMoreno').value.trim(),
-        cuatroXcuatroMoreno: document.getElementById('nc-cuatroXcuatroMoreno').value.trim(),
-        utilitarioMoreno: document.getElementById('nc-utilitarioMoreno').value.trim(),
-        motoMoreno: document.getElementById('nc-motoMoreno').value.trim(),
-        camionMoreno: document.getElementById('nc-camionMoreno').value.trim()
+        camion: document.getElementById('nc-camion').value.trim()
     };
 
     if (!nuevaCompania.compania || !nuevaCompania.tipoCobro || !nuevaCompania.tc ||
@@ -943,8 +930,7 @@ function formatearMoneda(num) {
 }
 
 function montoFacturacionFila(row, tarifa) {
-    const { general, moreno } = tarifasPorVehiculo(tarifa, row.tipo);
-    return parsearMoneda(row.ubicacion === 'MO' ? moreno : general);
+    return parsearMoneda(tarifaPorVehiculo(tarifa, row.tipo));
 }
 
 function calcularFacturacionFila(row, montoTipo, tipoCobro, desde, hasta, registrar) {
@@ -984,7 +970,7 @@ function exportarExcel() {
     }
     const montosPorFila = datosFiltrados.map(row => montoFacturacionFila(row, tarifa));
     if (montosPorFila.some(monto => !Number.isFinite(monto))) {
-        alert('Revisá las tarifas de ' + compania + ', incluidas las de Moreno si hay vehículos con ubicación MO.');
+        alert('Revisá las tarifas de ' + compania + '.');
         return;
     }
 
@@ -1084,17 +1070,12 @@ function exportarExcel() {
 
 
     // Fila 4: Valores de tarifas (como números para fórmulas)
-    const row4 = [];
-    row4.push(cell(tarifa ? parseFloat(tarifa.auto.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.cuatroXcuatro.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.utilitario.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.moto.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    row4.push(cell(tarifa ? parseFloat(tarifa.camion.replace('$', '').replace(/\./g, '')) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    for (let i = 0; i < 3; i++) row4.push(cell('', { fill: fillWhite, border: borderThin }));
-    for (const campo of camposTarifaGeneral) {
-        const valor = tarifa[campo + 'Moreno'];
-        row4.push(cell(valor ? parsearMoneda(valor) : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
-    }
+    const tarifasActuales = camposTarifaGeneral.map(campo => parsearMoneda(tarifa[campo] ?? ''));
+    const estiloTarifa = { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } };
+    const row4 = tarifasActuales.map(valor => cell(valor, estiloTarifa));
+    for (let i = 0; i < 3; i++) row4.push(cell('', estiloTarifa));
+    // Keep both rate blocks in their original positions for existing workbooks.
+    row4.push(...tarifasActuales.map(valor => cell(valor, estiloTarifa)));
     row4.push(cell('', { fill: fillWhite, border: borderThin }));
     row4.push(cell('', { fill: fillWhite, border: borderThin }));
     row4.push(cell(tarifa ? tarifa.tipoCobro : '', { fill: fillWhite, border: borderThin, align: { horizontal: 'center' } }));
@@ -1126,8 +1107,8 @@ function exportarExcel() {
         
         const montoTipo = montosPorFila[idx];
         const { importe, mv, ma, diasDesdeIngreso, diasPermanenciaParcial } = calcularFacturacionFila(
-            row, montoTipo, tarifa.tipoCobro, parseExcelDate(filtroDesde.value), parseExcelDate(filtroFinMes.value),
-            (...args) => console.log(...args)
+            row, montoTipo, tarifa.tipoCobro, parseExcelDate(filtroDesde.value), parseExcelDate(filtroFinMes.value)
+            //,(...args) => console.log(...args)
         );
         const dataRow = [];
         dataRow.push(cell(row.cant, { border: borderThin }));

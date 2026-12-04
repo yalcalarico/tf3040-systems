@@ -6,11 +6,12 @@ const vm = require('node:vm');
 
 const appPath = process.env.TF3040_APP_PATH || path.join(__dirname, '../../js/app.js');
 
-function importSheet(clientNames, { captureInvoice = false } = {}) {
+function importSheet(clientNames, { captureInvoice = false, savedCompanies = [] } = {}) {
     const elements = new Map();
     const alerts = [];
     const exports = [];
     const invoices = [];
+    const invoiceRates = [];
     const pdf = { texts: [] };
     class MockPdf {
         internal = { pageSize: { getWidth: () => 297 } };
@@ -49,7 +50,7 @@ function importSheet(clientNames, { captureInvoice = false } = {}) {
             addEventListener() {}
         },
         window: { jspdf: { jsPDF: MockPdf } },
-        localStorage: { getItem: () => null },
+        localStorage: { getItem: key => key === 'tf3040_companias_tarifas' ? JSON.stringify(savedCompanies) : null },
         FileReader: class {
             readAsArrayBuffer() { this.onload({ target: { result: new ArrayBuffer(0) } }); }
         },
@@ -64,7 +65,10 @@ function importSheet(clientNames, { captureInvoice = false } = {}) {
             },
             writeFile(workbook, name) {
                 exports.push({ name, billingType: workbook.sheet.data[1][7].v });
-                if (captureInvoice) invoices.push(workbook.sheet.data.slice(8).map(row => row.slice(13, 19).map(cell => cell.v)));
+                if (captureInvoice) {
+                    invoices.push(workbook.sheet.data.slice(8).map(row => row.slice(13, 19).map(cell => cell.v)));
+                    invoiceRates.push(workbook.sheet.data[4].map(cell => cell.v));
+                }
             }
         }
     });
@@ -93,6 +97,7 @@ function importSheet(clientNames, { captureInvoice = false } = {}) {
             return pdf;
         },
         invoices,
+        invoiceRates,
         options: selector.options.map(option => option.value),
         exportFor(company, from, until) {
             invoice(company, from, until);
@@ -136,8 +141,8 @@ test('shows calculated row amounts and their total when Facturar is clicked', ()
     const preview = file.previewFor('SMG', '2026-12-01', '31/12/2026');
 
     assert.equal(preview.exports, 0);
-    assert.equal(preview.total, 'Total facturado: $224.594');
-    assert.match(preview.rows, /<td>\$69\.800<\/td><td>\$69\.800<\/td><td>\$69\.800<\/td>/);
+    assert.equal(preview.total, 'Total facturado: $234.771');
+    assert.match(preview.rows, /<td>\$79\.977<\/td><td>\$79\.977<\/td><td>\$79\.977<\/td>/);
     assert.match(preview.rows, /<td>\$154\.794<\/td><td>\$79\.977<\/td><td>\$79\.977<\/td>/);
     assert.equal(file.previewFor('SMG').total, 'Seleccioná el período para calcular el total.');
 });
@@ -149,7 +154,7 @@ test('exports elapsed days and prorated amounts with the existing billing type',
         exports: [{ name: 'facturacion_SMG.xlsx', billingType: 'Mes adelantado' }]
     });
     assert.equal(JSON.stringify(file.invoices), JSON.stringify([[
-        ['', '', '$69.800', '$69.800', '$69.800', '$69.800'],
+        ['', '', '$79.977', '$79.977', '$79.977', '$79.977'],
         [29, '', '$154.794', '$79.977', '$79.977', '$79.977']
     ]]));
 });
@@ -160,10 +165,10 @@ test('prints the same calculated amounts and total in the PDF', () => {
 
     assert.equal(pdf.name, 'facturacion_SMG.pdf');
     assert.ok(pdf.texts.includes('Total a Facturar'));
-    assert.ok(pdf.texts.includes('$224.594'));
+    assert.ok(pdf.texts.includes('$234.771'));
     assert.equal(JSON.stringify(pdf.table.head[0].slice(-3)), JSON.stringify(['Importe', 'MV', 'MA']));
     assert.equal(JSON.stringify(pdf.table.body.map(row => row.slice(-3))), JSON.stringify([
-        ['$69.800', '$69.800', '$69.800'],
+        ['$79.977', '$79.977', '$79.977'],
         ['$154.794', '$79.977', '$79.977']
     ]));
 
@@ -187,4 +192,26 @@ test('prorates only MV at month end for mes vencido', () => {
     assert.equal(JSON.stringify(file.invoices), JSON.stringify([[
         [25, '', '$64.498', '$79.977', '$79.977', '$79.977']
     ]]));
+});
+
+test('uses the current main tariffs despite saved Moreno prices and keeps the location', () => {
+    const file = importSheet([billingRows[0]], {
+        captureInvoice: true,
+        savedCompanies: [{
+            compania: 'SMG',
+            autoMoreno: '$1',
+            cuatroXcuatroMoreno: '$2',
+            utilitarioMoreno: '',
+            motoMoreno: '$4',
+            camionMoreno: '$5'
+        }]
+    });
+
+    const pdf = file.pdfFor('SMG', '2026-12-01', '31/12/2026');
+    assert.equal(pdf.table.body[0][8], 'MO');
+    assert.equal(pdf.table.body[0][10], '$79.977');
+    assert.deepEqual(file.exportFor('SMG', '2026-12-01', '31/12/2026').alerts, []);
+    const rates = [79977, 104267, 104267, 40103, 158693];
+    assert.deepEqual(Array.from(file.invoiceRates[0].slice(0, 5)), rates);
+    assert.deepEqual(Array.from(file.invoiceRates[0].slice(8, 13)), rates);
 });
